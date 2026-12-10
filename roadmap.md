@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Ativar PayPal Live na web, atualizar os avisos e verificar compra e confirmação sem cobranças reais.
+- [x] Ativar PayPal Live na web, atualizar os avisos e verificar compra e confirmação sem cobranças reais (42 testes; navegador em telemóvel e computador; ligação Live e tabelas reais respondem 200).
+- [ ] Confirmar uma compra Live pela interface com um comprador autorizado (aguarda publicação e teste do utilizador; nenhuma cobrança feita pelo agente).
 - [x] Desativar temporariamente PayPal na interface e bloquear novos pagamentos e capturas, preservando os planos existentes.
 - [x] Corrigir “O serviço não está disponível” ao carregar PayPal Sandbox: configuração pública alternativa e identificador PayPal corrigidos; 11 testes e fluxo simulado passaram, falta compra na conta do utilizador.
 - [x] Rever e corrigir envio e receção de ficheiros, sobretudo no chat; verificado em simulação (tests/legacy-upload.py), falta confirmar com o serviço real

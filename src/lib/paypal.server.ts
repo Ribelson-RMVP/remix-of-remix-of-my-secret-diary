@@ -77,7 +77,7 @@ export async function paymentRequest(request: Request, action: string) {
         if (on && plan.data?.storage_pack_bytes !== q.pack_gb * 1073741824) throw new PaymentError('Já tens outro pacote de espaço ativo. Podes renová-lo, ou escolher outro quando terminar.', 409);
       }
       const inserted = await admin.from('paypal_orders').upsert({ id: input.requestId, user_id: userId, ...q }, { onConflict: 'id', ignoreDuplicates: true });
-      if (inserted.error) throw new Error(inserted.error.message);
+      if (inserted.error) throw new PaymentError(inserted.error.message, inserted.error.code === 'P0001' ? 409 : 500);
       const stored = await client.from('paypal_orders').select('*').eq('id', input.requestId).eq('user_id', userId).single();
       if (stored.error || !stored.data) throw new PaymentError('Pedido não encontrado nesta conta.', 404);
       const order = stored.data;
@@ -99,6 +99,13 @@ export async function paymentRequest(request: Request, action: string) {
     const paypalId = order.paypal_id;
     if (!paypalId || !/^[A-Z0-9]+$/.test(paypalId)) throw new PaymentError('Pedido PayPal inválido.', 400);
     if (order.status === 'completed') return Response.json({ completed: true }, { headers: { 'Cache-Control': 'no-store' } });
+    if (order.kind === 'storage') {
+      const plan = await client.from('plan_entitlements').select('storage_pack_bytes,storage_pack_until').eq('user_id', userId).maybeSingle();
+      if (plan.error) throw new Error(plan.error.message);
+      if (plan.data?.storage_pack_until && Date.parse(plan.data.storage_pack_until) > Date.now() && plan.data.storage_pack_bytes !== order.pack_gb * 1073741824) {
+        throw new PaymentError('Já tens outro pacote de espaço ativo. Este pedido não será cobrado; renova o pacote atual ou espera que termine.', 409);
+      }
+    }
     let result = await paypal(`/v2/checkout/orders/${paypalId}`);
     const status = z.object({ status: z.string() }).parse(result).status;
     if (status === 'APPROVED') result = await paypal(`/v2/checkout/orders/${paypalId}/capture`, { method: 'POST', headers: { 'PayPal-Request-Id': `capture-${order.id}` }, body: '{}' });

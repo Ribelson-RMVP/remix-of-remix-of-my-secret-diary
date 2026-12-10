@@ -60,10 +60,12 @@ describe('Checkout server flow with isolated services', () => {
   let captures: number;
   let applications: number;
   let validAmount: boolean;
+  let activePackGb: number;
+  let reservationConflict: boolean;
   const calls: { path: string; method: string; requestId: string | null }[] = [];
   beforeEach(() => {
     vi.mocked(paymentsEnabled).mockReturnValue(true);
-    row = null; active = false; captures = 0; applications = 0; validAmount = true; calls.length = 0;
+    row = null; active = false; captures = 0; applications = 0; validAmount = true; activePackGb = 0; reservationConflict = false; calls.length = 0;
     vi.stubEnv('SUPABASE_URL', 'https://payments.example.invalid');
     vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
     vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
@@ -81,12 +83,13 @@ describe('Checkout server flow with isolated services', () => {
         return Response.json({ id: 'PAYPAL1', status: 'CREATED' });
       }
       if (path.endsWith('/paypal_orders')) {
+        if (req.method === 'POST' && reservationConflict) return Response.json({ code: 'P0001', message: 'Tens uma compra de outro pacote por concluir.' }, { status: 400 });
         if (req.method === 'POST') { const body: unknown = await req.json(); if (body && typeof body === 'object' && !Array.isArray(body)) row = { ...body, currency: 'EUR', status: 'created', paypal_id: null }; return new Response(null, { status: 201 }); }
         if (req.method === 'PATCH') { const body: unknown = await req.json(); if (body && typeof body === 'object') row = { ...row, ...body }; return new Response(null, { status: 204 }); }
         if (url.searchParams.get('id')) return row ? Response.json(row) : Response.json({ message: 'not found' }, { status: 406 });
         return Response.json(row ? [row] : []);
       }
-      if (path.endsWith('/plan_entitlements')) return Response.json(active ? { pro_until: '2099-01-01T00:00:00Z', extra: 0 } : null);
+      if (path.endsWith('/plan_entitlements')) return Response.json(active || activePackGb ? { pro_until: active ? '2099-01-01T00:00:00Z' : null, extra: 0, storage_pack_bytes: activePackGb * 1073741824, storage_pack_until: activePackGb ? '2099-01-01T00:00:00Z' : null } : null);
       if (path.endsWith('/rpc/apply_paypal_capture')) { applications++; active = true; row = { ...row, status: 'completed', capture_id: 'CAPTURE1' }; return new Response(null, { status: 204 }); }
       throw new Error(`Unexpected isolated request: ${path}`);
     });
@@ -115,6 +118,20 @@ describe('Checkout server flow with isolated services', () => {
   it('lets a free account order a storage pack at the server price', async () => {
     expect((await post('create', { kind: 'storage', gb: 10, requestId: id })).status).toBe(200);
     expect(row).toMatchObject({ kind: 'storage', cents: 500, pack_gb: 10, months: 1 });
+  });
+  it('does not create a payable 10 GB order when another pack reservation is refused', async () => {
+    reservationConflict = true;
+    expect((await post('create', { kind: 'storage', gb: 10, requestId: id })).status).toBe(409);
+    expect(calls.some(call => call.path.includes('/paypal/'))).toBe(false);
+    expect(row).toBeNull();
+  });
+  it('does not charge a pending 5 GB order when a 10 GB pack is already active', async () => {
+    expect((await post('create', { kind: 'storage', gb: 5, requestId: id })).status).toBe(200);
+    activePackGb = 10;
+    expect((await post('capture', { requestId: id })).status).toBe(409);
+    expect(captures).toBe(0);
+    expect(applications).toBe(0);
+    expect(activePackGb).toBe(10);
   });
   it('creates, captures, activates, reads Pro back, and deduplicates capture retries', async () => {
     expect((await post('create', { kind: 'pro', period: 'annual', requestId: id })).status).toBe(200);
