@@ -97,7 +97,7 @@ function deletionFixture(databaseFails: boolean, storageFails = false) {
   const calls: string[] = [];
   const persist = new Map<string, string>();
   // The server purge removes every attachment (B2 and older ones) once the diary is gone.
-  const storageRemove = vi.fn(async (_input: unknown) => { calls.push("storage"); if (storageFails) throw new Error("Storage denied"); return { removed: 1 }; });
+  const storageRemove = vi.fn(async () => { calls.push("storage"); if (storageFails) throw new Error("Storage denied"); return { removed: 1 }; });
   const rpc = vi.fn(async () => { calls.push("database"); return { error: databaseFails ? { message: "RPC failed" } : null }; });
   const storage = { getItem: (key: string) => persist.get(key) ?? null, setItem: (key: string, value: string) => persist.set(key, value), removeItem: (key: string) => persist.delete(key) };
   const sb = { rpc };

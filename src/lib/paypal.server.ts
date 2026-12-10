@@ -54,7 +54,7 @@ export async function paymentRequest(request: Request, action: string) {
       if (orders.error) throw new Error(orders.error.message);
       const active = Boolean(plan.data?.pro_until && Date.parse(plan.data.pro_until) > Date.now());
       const packOn = Boolean(plan.data?.storage_pack_until && Date.parse(plan.data.storage_pack_until) > Date.now());
-      const clientId = paymentsEnabled() ? process.env['PAYPAL_CLIENT_ID'] || process.env['VITE_LOVABLE_CONNECTOR_PAYPAL_CLIENT_ID'] || import.meta.env['VITE_LOVABLE_CONNECTOR_PAYPAL_CLIENT_ID'] || null : null;
+      const clientId = paymentsEnabled() ? process.env['VITE_LOVABLE_CONNECTOR_PAYPAL_CLIENT_ID'] || import.meta.env['VITE_LOVABLE_CONNECTOR_PAYPAL_CLIENT_ID'] || process.env['PAYPAL_CLIENT_ID'] || null : null;
       return Response.json({ userId, plan: active ? 'pro' : 'free', extra: plan.data?.extra ?? 0, until: plan.data?.pro_until ?? null, packGb: packOn ? Math.round((plan.data?.storage_pack_bytes ?? 0) / 1073741824) : 0, packUntil: packOn ? plan.data?.storage_pack_until ?? null : null, orders: orders.data, clientId, paymentsEnabled: paymentsEnabled() }, { headers: { 'Cache-Control': 'no-store' } });
     }
     if (request.method !== 'POST' || !['create', 'capture'].includes(action)) return new Response(null, { status: 404 });

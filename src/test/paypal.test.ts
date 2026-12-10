@@ -19,6 +19,10 @@ function post(action: string, body: object) {
 }
 
 describe('Server-authoritative PayPal rules', () => {
+  it('enables payments in the shared production configuration', async () => {
+    const config = await vi.importActual<typeof import('../../public/legacy/plans/payment-config.js')>('../../public/legacy/plans/payment-config.js');
+    expect(config.paymentsEnabled()).toBe(true);
+  });
   it('quotes all three existing Pro prices and periods', () => {
     expect(['monthly', 'semiannual', 'annual'].map(period => quote(checkoutInput.parse({ kind: 'pro', period, requestId: id })))).toEqual([
       { kind: 'pro', period: 'monthly', months: 1, quantity: 0, cents: 200, pack_gb: 0 },
@@ -168,5 +172,11 @@ describe('Checkout server flow with isolated services', () => {
     const response = await paymentRequest(new Request('https://app.example.invalid/api/public/paypal/state', { headers: { Authorization: 'Bearer test-buyer' } }), 'state');
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ clientId: 'sandbox-bundled-client' });
+  });
+  it('uses the linked connector client ID instead of a separately saved client ID', async () => {
+    vi.stubEnv('PAYPAL_CLIENT_ID', 'old-client');
+    vi.stubEnv('VITE_LOVABLE_CONNECTOR_PAYPAL_CLIENT_ID', 'linked-live-client');
+    const response = await paymentRequest(new Request('https://app.example.invalid/api/public/paypal/state', { headers: { Authorization: 'Bearer test-buyer' } }), 'state');
+    expect(await response.json()).toMatchObject({ clientId: 'linked-live-client', paymentsEnabled: true });
   });
 });

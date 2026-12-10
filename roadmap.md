@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Ativar PayPal Live na web, atualizar os avisos e verificar compra e confirmação sem cobranças reais.
 - [x] Desativar temporariamente PayPal na interface e bloquear novos pagamentos e capturas, preservando os planos existentes.
 - [x] Corrigir “O serviço não está disponível” ao carregar PayPal Sandbox: configuração pública alternativa e identificador PayPal corrigidos; 11 testes e fluxo simulado passaram, falta compra na conta do utilizador.
 - [x] Rever e corrigir envio e receção de ficheiros, sobretudo no chat; verificado em simulação (tests/legacy-upload.py), falta confirmar com o serviço real
@@ -20,7 +21,7 @@
 - [x] Ligar a conta PayPal Sandbox ao projeto; credenciais ligadas e consulta de produtos confirmada com HTTP 200, sem cobranças
 - [x] Implementar checkout PayPal Sandbox na web e confirmação segura: pedidos associados à conta, ativação sem duplicações e limites no serviço; pagamento por período sem renovação automática; testes isolados do serviço e do navegador passaram
 - [ ] Confirmar uma compra com comprador PayPal Sandbox na conta real da app (aguarda teste do utilizador; não existe sessão autorizada disponível aqui)
-- [ ] Ativar pagamentos reais e verificar checkout fora da versão web (aguarda validação Sandbox, publicação e regras das lojas móveis)
+- [ ] Verificar checkout fora da versão web (aguarda publicação e regras das lojas móveis; PayPal Live ativado na web)
 - [x] Entrada com KEY só com autorização do dono: ecrãs prontos e verificados em simulação; script em docs/guest-approval.sql
 - [x] Aprovação de convidados aplicada no serviço (migração em supabase/migrations); falta só um teste real com duas contas
 - [x] Guardar anexos novos no Backblaze B2 (bucket privado, links assinados); anexos antigos continuam no Supabase
@@ -41,7 +42,7 @@
 - [x] Reforço de segurança no Supabase (funções internas, regras e índices)
 - [ ] Ligar a proteção contra palavras-passe expostas no Supabase (só o utilizador pode, em Authentication)
 - [x] Painel 🚀 Atualizações (link do Google Drive, aviso e bloqueio das versões antigas); falta testar num APK real
-- [ ] Atualizar tests/legacy-plans.py para os preços novos
+- [x] Atualizar tests/legacy-plans.py para os preços novos e o fluxo de pagamento ativo
 - [x] Novos preços (2,00 €/10,99 €/19,99 €, Pro com 10 diários) no ecrã e no servidor
 - [x] Especificação Fase 4: painel do Administrador (métricas, utilizadores, cupões, feedbacks) nas Definições
 - [x] Retoma: proteção master e respostas verificadas em 11 testes; corrigidas autorização por conta, entrada sem mostrar diários e resposta tardia após trancar.

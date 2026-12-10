@@ -83,16 +83,17 @@ async def main():
   await L.locator('.pl-card').evaluate('e=>e.scrollTop=e.scrollHeight');await page.screenshot(path=str(ROOT/'plans-bottom.png'))
   for _ in range(5):await L.get_by_role('button',name='Menos um diário').click()
   assert await L.locator('#pl-total').inner_text()=='2,00 €' and await L.get_by_role('button',name='Menos um diário').is_disabled()
-  assert await L.locator('#pl-buyPro').is_disabled()
-  assert await L.locator('#pl-buyExtra').is_disabled()
-  frame=page.frames[1]
-  await frame.evaluate("window.__payments.checkout({kind:'pro',period:'annual'})")
-  await frame.evaluate("window.__payments.capture('22222222-2222-4222-8222-222222222222').catch(()=>{})")
-  assert payments==[] and not paid,payments
+  assert await L.locator('#pl-buyPro').is_enabled()
+  assert await L.locator('#pl-buyExtra').is_enabled()
+  await L.locator('#pl-buyPro').click()
+  await L.get_by_role('button',name='PayPal de teste').click()
+  await L.locator('.pl-now').filter(has_text='O teu plano: Pro').wait_for()
+  assert len(payments)==1 and paid,payments
+  assert payments[0]['kind']=='pro' and payments[0]['period']=='annual',payments
+  assert 'cents' not in payments[0],payments
   assert await L.locator('#pl-paypal').locator('button').count()==0
-  assert await frame.locator('script[src*="paypal.com"]').count()==0
   assert await L.locator('.pl-card').evaluate('e=>e.scrollWidth<=e.clientWidth'), 'Plans overflow horizontally'
-  await L.screenshot(path=str(ROOT/'paused.png'))
+  await L.screenshot(path=str(ROOT/'paid.png'))
   await L.get_by_role('button',name='Fechar').click();assert await L.is_hidden()
   # The home screen and the Settings both open the plans.
   await f.locator('#v-home').get_by_role('button',name='Planos Pro & Diários').click();await L.get_by_role('heading',name='Planos Pro & Diários').wait_for()

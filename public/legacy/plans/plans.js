@@ -85,7 +85,7 @@ act.plans=focus=>{if($('#modal')&&!$('#modal').classList.contains('hidden'))act.
 <div class="pl-subs" role="radiogroup" aria-label="Pacote de espaço">${P.STORAGE_PACKS.map(p=>`<button type="button" class="pl-sub pl-pack" role="radio" data-a="plansPack" data-i="${p.gb}"><b>+${p.gb} GB</b><span class="pr">${P.euro(p.cents)}</span><small>por mês</small></button>`).join('')}</div>
 <div class="pl-save" id="pl-packNow"></div>
 <button type="button" class="pl-alt" id="pl-buyStorage" data-a="plansBuy" data-i="storage"></button></div>
- <p style="text-align:center">${paymentsEnabled()?'PayPal Sandbox · Pagamento por período, sem renovação automática. Não uses a tua conta PayPal real nos testes.':paymentPausedMessage}</p>
+ <p style="text-align:center">${paymentsEnabled()?'PayPal · Pagamento real pelo período selecionado, sem renovação automática.':paymentPausedMessage}</p>
  <div id="pl-paypal"></div><p class="pl-status" id="pl-status" role="status"></p><div id="pl-orders"></div>
 <p style="text-align:center">🔒 Pagamentos seguros via PayPal · Sem anúncios, nunca.<br>O teu diário continua a funcionar normalmente sem internet.</p>`,'Planos Pro e Diários');
  paintSub();paintExtra();paintPack();window.__payments.refresh().then(()=>{if($('#plansLayer')&&!$('#plansLayer').classList.contains('hidden')){const state=planState();$('#plansLayer .pl-now').textContent='O teu plano: '+(state.plan==='pro'?'Pro':'Gratuito')+(state.plan==='pro'&&state.until?' — até '+new Date(state.until).toLocaleDateString('pt-PT'):'');paintPack();paintOrders()}}).catch(e=>{if($('#pl-status'))$('#pl-status').textContent=e.message});if(focus==='extra')$('#pl-extraTitle').scrollIntoView({block:'start'});if(focus==='storage')$('#pl-storageTitle').scrollIntoView({block:'start'})};

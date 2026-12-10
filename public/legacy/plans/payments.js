@@ -43,7 +43,7 @@ async function capture(requestId){
 }
 async function checkout(selection){
  if(!paymentsEnabled()){status(paymentPausedMessage);return}
- close();const g=generation,uid=current();busy(true);status('A carregar o PayPal Sandbox…');
+ close();const g=generation,uid=current();busy(true);status('A carregar o PayPal…');
  try{
   const plan=await refresh();if(generation!==g||current()!==uid||!pinUnlocked)return;
   if(selection.kind==='extra'&&plan.plan!=='pro')throw new Error('Ativa o Pro antes de comprar diários adicionais.');
@@ -58,7 +58,7 @@ async function checkout(selection){
    onCancel:()=>{if(valid()){status('Pagamento cancelado. O plano não foi alterado.');busy(false)}},
    onError:error=>{if(valid()){status(error?.message||'Não foi possível concluir. Usa “Verificar pagamento” se já aprovaste no PayPal.');busy(false);refresh().then(()=>window.__plansOrders?.()).catch(()=>{})}},
   });
-  await buttons.render(target);if(valid())status('Sandbox: usa uma conta de comprador de teste. Sem renovação automática.');
+  await buttons.render(target);if(valid())status('Confirma o pagamento no PayPal. Será cobrado o valor selecionado, sem renovação automática.');
  }catch(error){if(generation===g&&current()===uid){status(error.message||'Não foi possível iniciar o pagamento.');busy(false)}}
 }
 window.__payments={state,refresh,close,checkout,capture};

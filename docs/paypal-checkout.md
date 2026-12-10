@@ -1,9 +1,10 @@
 # Pagamentos PayPal
 
 ## Implementado
-- Checkout web com PayPal Sandbox, em EUR: mensal 2,99 €, semestral 14,99 € e anual 24,99 €.
+- Checkout web ativo com a ligação PayPal Live, em EUR: mensal 2,00 €, semestral 10,99 € e anual 19,99 €.
 - Pagamento por período, sem renovação automática. A validade é prolongada a partir do fim do período atual ou de hoje, se já tiver terminado.
-- Diários adicionais apenas para Pro ativo: 1,50 € por diário, com cada terceiro grátis. Os adicionais ficam associados à conta e voltam a contar quando o Pro é reativado.
+- Diários adicionais apenas para Pro ativo: 2,00 € por diário, com cada terceiro grátis. Os adicionais ficam associados à conta e voltam a contar quando o Pro é reativado.
+- Pacotes de espaço por um mês: +5 GB por 2,50 €, +10 GB por 5,00 € e +20 GB por 10,00 €.
 - Pedidos duráveis ligados ao utilizador autenticado. O navegador não escolhe montantes, não captura pagamentos e não ativa o plano.
 - O serviço consulta o pedido PayPal e só captura pedidos aprovados. Confirma identificador, estado, moeda, valor e referência interna antes de aplicar o pagamento.
 - A aplicação da confirmação e do plano acontece numa transação, com proteção contra repetição.
@@ -19,6 +20,6 @@
 
 ## Ainda não validado / disponível
 - Compra integrada com um comprador PayPal Sandbox real e conta autenticada da app.
-- Pagamentos Live, reembolsos, notificações de reembolso e renovação automática.
+- Compra Live completa com comprador autorizado; reembolsos, notificações de reembolso e renovação automática não implementados. A recuperação de aprovação interrompida continua disponível em “Verificar pagamento”.
 - Checkout nos pacotes locais Android e computador: requer a versão web; não há endereço de pagamento publicado configurado. Regras das lojas móveis devem ser verificadas antes de distribuir compras digitais.
 - Publicação e instalação offline na URL publicada.
