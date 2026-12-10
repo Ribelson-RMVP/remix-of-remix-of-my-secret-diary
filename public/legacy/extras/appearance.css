@@ -1,0 +1,59 @@
+/* Diary-only polish: existing theme variables remain authoritative. */
+#diaryApp {
+  --diary-font: "IM Fell English", Georgia, serif;
+  --diary-font-style: normal;
+  --diary-rule: color-mix(in srgb, var(--line) 55%, transparent);
+  --diary-margin: color-mix(in srgb, var(--acc) 35%, var(--card));
+  --diary-shadow: 0 6px 20px color-mix(in srgb, var(--nav) 12%, transparent);
+}
+#diaryApp header { border-bottom: 2px solid var(--gold); }
+#diaryApp header b { font-size: 22px; overflow-wrap: anywhere; }
+#diaryApp .dapp { border-inline: 1px solid var(--line); }
+#diaryApp .grid { gap: 16px; }
+#diaryApp .paper {
+  border-radius: 3px 7px 7px 3px;
+  border: 1px solid var(--line);
+  border-left: 3px double var(--diary-margin);
+  padding: 16px;
+  background: var(--card) repeating-linear-gradient(transparent, transparent 29px, var(--diary-rule) 30px);
+  box-shadow: var(--diary-shadow);
+  overflow-wrap: anywhere;
+}
+#diaryApp .paper h3 { font-size: 21px; line-height: 30px; margin-block: 10px 6px; }
+#diaryApp .paper p { font-size: 17px; line-height: 30px; color: var(--ink); }
+#diaryApp .paper p, #diaryApp .tx, #diaryApp .notebook-page,
+#diaryApp #dX, #diaryApp #rX, #diaryApp #mc textarea,
+#diaryApp .font-preview {
+  font-family: var(--diary-font);
+  font-style: var(--diary-font-style);
+  font-size: 18px;
+  line-height: 30px;
+}
+#diaryApp .card:has(#dX), #diaryApp .card:has(#rX) {
+  border-radius: 4px;
+  border-left: 3px double var(--diary-margin);
+  padding: 18px;
+  box-shadow: var(--diary-shadow);
+}
+#diaryApp #dX, #diaryApp #rX {
+  min-height: 180px;
+  background: var(--card) repeating-linear-gradient(transparent, transparent 29px, var(--diary-rule) 30px);
+  background-origin: content-box;
+  padding: 12px;
+}
+#diaryApp #dT { font-family: "IM Fell English", Georgia, serif; font-size: 22px; }
+#diaryApp .notebook-page { border-left-color: var(--diary-margin); }
+#diaryApp .notebook-page::before { border-color: var(--diary-margin); }
+#diaryApp .nav { border-top: 1px solid var(--gold); }
+#diaryApp .font-settings { margin-top: 16px; padding-block: 14px; border-block: 1px solid var(--line); }
+#diaryApp .font-settings label { display: block; font-family: "IM Fell English", Georgia, serif; font-size: 21px; }
+#diaryApp .font-settings select { width: 100%; margin-block: 10px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+#diaryApp .font-preview { padding: 16px; color: var(--ink); background: var(--card) repeating-linear-gradient(transparent, transparent 29px, var(--diary-rule) 30px); }
+#diaryApp .font-availability { color: var(--mut); font-size: 12px; line-height: 1.6; margin-top: 8px; }
+@media (max-width: 599px) {
+  #diaryApp .grid { grid-template-columns: 1fr; }
+  #diaryApp header b { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #authApp .book, #authApp .cover { transition: none; }
+}

@@ -1,0 +1,78 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `add_connector` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## Linting
+
+The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.
+Run it after changing code and fix each finding in the code: do not disable a
+rule, add an ignore or add a cast. Fix type errors first.
+
+Common findings:
+
+- Unhandled promise: `await` it, return it or give it a `.catch()`. Use `void`
+  only when a failure needs no handling.
+- `as` cast: check the value instead.
+- `sort()` or `reverse()`: use `toSorted()` or `toReversed()`.
+- Impure render: read the clock, random values and refs in an effect or a
+  handler.
+- Component defined inside a component: move it to module level.
+- File over 600 lines: move a component, hook or helper into its own file.
+
+## My Secret Diary
+- The original imported app lives in public/legacy/index.html and is shown by / in an iframe until the restructure; why: bring it over unchanged first.
+- Backend is the user's existing Supabase project (key in the legacy HTML), not Lovable Cloud; why: user's choice to keep existing users and data.
+- Service worker registration is disabled in the legacy copy; why: service workers break Lovable previews.
+- Legacy functional audits use intercepted HTTP responses and synthetic browser media in tests/legacy-audit.py; why: exercise the imported UI without changing external users or diary data, while keeping real-server verification separate.
+- Keep legacy offline databases and pending operations scoped to the authenticated user, reject stale asynchronous continuations, and never adopt unidentified legacy cache/outbox rows automatically; why: prevent cross-account disclosure and sending while preserving old local data for deliberate recovery.
+- Stop microphone tracks and release media when locking, leaving a diary or signing out; why: recordings must not continue or attach to another diary after navigation.
+- Confirm the authenticated diary-deletion RPC before removing storage objects and retain account-bound cleanup jobs on failure; why: a failed SQL operation must not destroy attachments, and external storage permissions may require separate cleanup.
+- Bind diary reads, forms, media and realtime callbacks to a navigation generation; why: late responses must not restore a previous diary, even after returning to the same ID.
+- Validate online identity and membership before opening cached diaries or sending their queue; quarantine revoked sends and remove only that diary's readable local copies, keeping deliberate deletion cleanup account-bound; why: local session and role snapshots are not current access authority.
+- Keep legacy readers and fonts in public/legacy/vendor with source/license notes; why: local reading must not depend on external CDNs.
+- Only the root web shell registers the generated PWA worker with preview guards; cache app resources and same-origin navigations, never authenticated API responses; why: offline installation must preserve account privacy and preview safety.
+- Package the browser-only legacy app with scripts/prepare-native.mjs for Capacitor, never SSR output or a remote server.url; why: Android needs local launch assets while the web app retains TanStack routing.
+- The desktop app (electron/, built by scripts/build-desktop.mjs) serves the same native-dist files over a loopback address and grants permissions only to that origin; never load a remote site or change the product name; why: offline launch, and saved local data is tied to that address.
+- .github/workflows/build-apps.yml builds the Android APK and desktop apps; signing keys come only from repository secrets, never from files in the repository; why: anyone with the repository must not be able to sign updates.
+- Gallery thumbnails use their own object-URL map, built only from files already saved on the device, and are released through the clearMedia wrapper; why: closing a viewer must not break the grid, and locking or leaving must not keep images in memory.
+- Load chat newest-first in pages; merge a sent or realtime row instead of reloading; why: per-request row cap, and speed.
+- Publish a queued item in one insert after its uploads; items without files use their own lane; mark refused sends failed (retry/cancel) and skip them; why: no lost attachments, no text waiting behind uploads.
+- Set upload Authorization only in the per-request hook; keep files picked while locked; why: fresh sessions, and Android locks behind the picker.
+- Guest approval is enforced by service functions applied through supabase/migrations (reference copy in docs/guest-approval.sql); the legacy UI only reports the status `join_diary` returns and treats a missing status as direct entry; why: a browser check cannot keep anyone out, and the app must keep working before the script is applied.
+- While the chat tab is visible, the legacy app runs an incremental 4 s catch-up check (newer messages and chat_seen) and reconnects the realtime channel on error; why: a sleeping or failed socket must not delay a lone message until the 60 s refresh.
+- Page and reflex reads (page_reads, reflex_reads) are in the realtime publication and merged into local state instead of reloading; why: read receipts must appear to the author immediately.
+- The pricing.js ES module supplies prices to the screen and server checkout; plans.js stays outside the diary modal; why: charged amounts and displayed prices must share one source.
+- Diary limits are enforced by the members trigger and mirrored in the app; why: bypassing a screen must not bypass the plan.
+- Tags are hashtags inside the entry's own text, never a separate field; tag, mood and inactivity rules live only in public/legacy/extras/rules.js; why: offline, no service change, testable.
+- The inactivity lock reuses lockApp and counts a recording, an upload or playing media as activity; why: never lose a recording or cut a send.
+- Biometric unlock (extras/biometric.js) only replaces typing the local code; the code stays the fallback; why: a failed sensor must not lock anyone out.
+- Keep visual polish and local reading fonts in extras/appearance.*; why: preserve legacy behavior and theme colors.
+- Entitlements extend plan_entitlements; promo_codes, ledger writes and feedback triage are service-role only; why: one plan source, no browser-trusted admin power.
+- App updates: admin tab writes the single app_release row; extras/updates.js checks it only in installed apps and caches it so a lock holds offline; why: web is always current.

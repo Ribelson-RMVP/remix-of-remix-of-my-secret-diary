@@ -1,0 +1,2 @@
+- Freeing device space sets a per-account, per-diary manual flag that stops cacheReceivedFiles; media limit rules live in rules.js and are wired in extras/device-media.js; why: cleared files must not return by themselves, and rules stay testable.
+- Custom cover: extras/cover.js keeps a resized image in localStorage on the device; why: shows before sign-in and offline.

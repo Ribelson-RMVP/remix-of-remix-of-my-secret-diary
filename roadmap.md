@@ -1,0 +1,49 @@
+# Roadmap
+- [x] Desativar temporariamente PayPal na interface e bloquear novos pagamentos e capturas, preservando os planos existentes.
+- [x] Corrigir “O serviço não está disponível” ao carregar PayPal Sandbox: configuração pública alternativa e identificador PayPal corrigidos; 11 testes e fluxo simulado passaram, falta compra na conta do utilizador.
+- [x] Rever e corrigir envio e receção de ficheiros, sobretudo no chat; verificado em simulação (tests/legacy-upload.py), falta confirmar com o serviço real
+- [x] Preparar leitores locais, instalação offline no PC e estrutura Android; verificado em simulação sem alterar dados reais
+- [ ] Confirmar a instalação offline no PC na app publicada (aguarda publicação)
+- [x] App de computador (Windows/Mac/Linux) com ficheiros locais; aberta e verificada em Linux virtual, Windows gerado mas não executado
+- [x] Compilação automática no GitHub e instruções para o Manus (docs/manus-instructions.md)
+- [x] Ligar o projeto ao GitHub (ligação confirmada pelo utilizador)
+- [ ] Gerar e testar APK assinado num aparelho (aguarda GitHub/Manus e chave de assinatura)
+- [x] Testar e corrigir isolamento na troca de diários, acesso revogado e conta eliminada em simulação
+- [x] Corrigir reprodução de vídeo ao bloquear e verificar novamente os testes isolados
+- [x] Corrigir as falhas da auditoria e verificar áudio, contas locais, documentos e operações pendentes
+- [x] Auditar código, formulários públicos, áudio e painéis simulados; relatório em docs/functional-audit.md
+- [ ] Validar login, anexos, permissões e sincronização com dados reais (aguarda sessão autorizada de teste no serviço existente)
+- [x] Trazer a app original para aqui, ligada ao Supabase atual
+- [x] Melhorar discretamente o visual de diário e acrescentar escolha de letras, incluindo Lucida, sem transformar a app numa plataforma
+- [x] Reestruturação Fase 1: separador Calendário, galeria em grelha nas Memórias e barra de navegação; verificado em simulação
+- [x] Reestruturação Fase 2: etiquetas e painel de humor (feito na Fase 6)
+- [x] Ligar a conta PayPal Sandbox ao projeto; credenciais ligadas e consulta de produtos confirmada com HTTP 200, sem cobranças
+- [x] Implementar checkout PayPal Sandbox na web e confirmação segura: pedidos associados à conta, ativação sem duplicações e limites no serviço; pagamento por período sem renovação automática; testes isolados do serviço e do navegador passaram
+- [ ] Confirmar uma compra com comprador PayPal Sandbox na conta real da app (aguarda teste do utilizador; não existe sessão autorizada disponível aqui)
+- [ ] Ativar pagamentos reais e verificar checkout fora da versão web (aguarda validação Sandbox, publicação e regras das lojas móveis)
+- [x] Entrada com KEY só com autorização do dono: ecrãs prontos e verificados em simulação; script em docs/guest-approval.sql
+- [x] Aprovação de convidados aplicada no serviço (migração em supabase/migrations); falta só um teste real com duas contas
+- [x] Guardar anexos novos no Backblaze B2 (bucket privado, links assinados); anexos antigos continuam no Supabase
+- [ ] Aumentar o limite de espaço (Caps & Alerts) na conta Backblaze — envios recusados até lá; depois confirmar um envio real
+- [x] Testar o Livro de Memórias em simulação (tests/legacy-memory-book.py); corrigida a contracapa do Word; falta abrir no Microsoft Word e testar o PDF no Android
+- [x] Fase 2: ecrã Planos Pro & Diários (comparativo, 3 subscrições, calculadora de diários adicionais); verificado em simulação (tests/legacy-plans.py)
+- [x] Bloquear a criação de diários acima do limite do plano e dar acesso aos planos no ecrã depois da entrada; o bloqueio no serviço e o estado Pro chegam com os pagamentos (Fase 4)
+- [x] Fase 6: etiquetas (#viagem) com filtro, painel de humor e bloqueio por inatividade; verificado em simulação (tests/legacy-journal-extras.py)
+- [x] Desbloqueio por biometria (impressão digital ou rosto): feito e verificado no navegador com sensor simulado
+- [ ] Testar a biometria num telemóvel Android real (aguarda APK)
+- [x] Especificação Fase 1: tabelas de feedback, cupões, resgates e espaço usado; planos ganham espaço bónus e suspensão
+- [x] Especificação Fase 1b: entrada segura do Administrador Master (sessão de 30 min); entrada e métricas testadas no serviço real
+- [x] Especificação Fase 2: limites de espaço no B2 (500 MB Free / 10 GB Pro + bónus, vídeos 50/300 MB); testes passaram; falta envio real e contar ficheiros que já estavam no B2
+- [x] Especificação Fase 3a: feedback, código promocional e medidor de espaço nas Definições
+- [x] Especificação Fase 3b: libertar espaço no aparelho com ☁️ Baixar manual; verificado em simulação (tests/legacy-device-media.py)
+- [x] Pacotes de espaço (+5/+10/+20 GB por 2,50/5,00/10,00 € por mês) e ecrã de Planos novo; o serviço de dados precisa de docs/storage-packs.sql
+- [x] Limites de áudio (5 min / 1 h) e vídeo (50 / 300 MB) avisados antes do envio; falta testar a paragem da gravação num aparelho
+- [x] Reforço de segurança no Supabase (funções internas, regras e índices)
+- [ ] Ligar a proteção contra palavras-passe expostas no Supabase (só o utilizador pode, em Authentication)
+- [x] Painel 🚀 Atualizações (link do Google Drive, aviso e bloqueio das versões antigas); falta testar num APK real
+- [ ] Atualizar tests/legacy-plans.py para os preços novos
+- [x] Novos preços (2,00 €/10,99 €/19,99 €, Pro com 10 diários) no ecrã e no servidor
+- [x] Especificação Fase 4: painel do Administrador (métricas, utilizadores, cupões, feedbacks) nas Definições
+- [x] Retoma: proteção master e respostas verificadas em 11 testes; corrigidas autorização por conta, entrada sem mostrar diários e resposta tardia após trancar.
+- [x] Retoma: cinco painéis e resposta aos feedbacks verificados em simulação no computador e telemóvel (tests/legacy-admin.py); colunas confirmadas no Supabase e pedido real sem sessão recusado (401).
+- [ ] Retoma: confirmar entrada master e resposta com a conta real (não é possível obter sessão autorizada neste Supabase externo; teste do utilizador).

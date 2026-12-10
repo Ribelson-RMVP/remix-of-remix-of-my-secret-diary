@@ -1,0 +1,10 @@
+[
+ {"capability":"code","source":"GitHub archive (Lovable TanStack project)","outcome":"copied unchanged","status":"done","next_action":"none"},
+ {"capability":"native packaging (Android, desktop, CI workflow)","source":"android/, electron/, scripts/, .github/","outcome":"copied unchanged","status":"unverified","next_action":"not built here"},
+ {"capability":"schema","source":"existing backend nxfmcrqorujuppoacshm; repo holds only 2 incremental migrations","outcome":"kept on existing backend","status":"accepted by user: shared with the original app","next_action":"base tables (diaries, profiles, members, reflexos...) are not in the repo; a move to Lovable Cloud needs a schema and data export"},
+ {"capability":"records","source":"existing backend","outcome":"kept on existing backend","status":"accepted by user: shared with the original app","next_action":"export needed if moving"},
+ {"capability":"auth identities","source":"existing backend","outcome":"kept on existing backend","status":"accepted by user: shared with the original app","next_action":"user export needed if moving"},
+ {"capability":"uploaded file bytes","source":"existing backend storage","outcome":"kept on existing backend","status":"accepted by user: shared with the original app","next_action":"none unless moving"},
+ {"capability":"secrets","source":".env (publishable values only)","outcome":"not copied; app reads public key from legacy HTML","status":"done","next_action":"none"},
+ {"capability":"verification","source":"","outcome":"tests, lint and preview load pass; sign-in and native builds not exercised","status":"partial","next_action":""}
+]
