@@ -76,3 +76,4 @@ Common findings:
 - Keep visual polish and local reading fonts in extras/appearance.*; why: preserve legacy behavior and theme colors.
 - Entitlements extend plan_entitlements; promo_codes, ledger writes and feedback triage are service-role only; why: one plan source, no browser-trusted admin power.
 - App updates: admin tab writes the single app_release row; extras/updates.js checks it only in installed apps and caches it so a lock holds offline; why: web is always current.
+- Voice recording stops the microphone only in MediaRecorder onstop, records in 1 s slices and picks a supported mimeType; why: Android WebView and Electron drop the file if tracks stop first.

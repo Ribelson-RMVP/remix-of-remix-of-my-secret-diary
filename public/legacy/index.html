@@ -571,7 +571,8 @@ act.rmf=i=>{const[t,n]=i.split('|');pend[t].splice(+n,1);pv(t)};
 const filePickContexts=new Map();
 act.pick=t=>{if(!D||!pinUnlocked)return;filePickContexts.set(t,{uid:accountId(),id:D.id,generation:diaryGeneration});$('#f-'+t).click()};
 let recordingRequest=0,recordingStream=null,recordingSave=false;
-function stopRecording(save=false){recordingRequest++;recordingSave=save;if(recorder&&recorder.state!=='inactive')recorder.stop();recordingStream?.getTracks().forEach(track=>track.stop());recordingStream=null}
+// Android e Windows perdem o áudio se o microfone desligar antes de o gravador fechar o ficheiro: o microfone só é desligado em onstop.
+function stopRecording(save=false){recordingRequest++;recordingSave=save;if(recorder&&recorder.state!=='inactive'){try{recorder.requestData()}catch(e){}recorder.stop()}else{recordingStream?.getTracks().forEach(track=>track.stop());recordingStream=null}}
 act.rec=async(t,e)=>{
  const b=e.target.closest('button');if(recorder){stopRecording(true);return}
  const request=++recordingRequest,uid=accountId(),diaryId=D?.id,generation=diaryGeneration;
@@ -579,12 +580,12 @@ act.rec=async(t,e)=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:true});
   if(request!==recordingRequest||!currentDiary(uid,diaryId,generation)||!pinUnlocked){stream.getTracks().forEach(track=>track.stop());return}
-  const chunks=[],r=new MediaRecorder(stream);recordingStream=stream;recorder=r;recordingSave=true;
+  const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],type=window.MediaRecorder?.isTypeSupported?types.find(x=>MediaRecorder.isTypeSupported(x)):'';const chunks=[],r=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);recordingStream=stream;recorder=r;recordingSave=true;
   r.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
   r.onstop=()=>{stream.getTracks().forEach(track=>track.stop());const mt=(r.mimeType||'audio/webm').split(';')[0];const ext=mt.includes('mp4')?'m4a':mt.includes('ogg')?'ogg':'webm';
    if(recordingSave&&currentDiary(uid,diaryId,generation)&&chunks.some(c=>c.size))pend[t].push(new File(chunks,'voz-'+new Date().toLocaleTimeString('sv').replace(/:/g,'-')+'.'+ext,{type:mt}));
    if(recorder===r){recorder=null;recordingStream=null}b.classList.remove('rec');b.textContent='🎙️ Gravar voz';pv(t)};
-  r.onerror=()=>stopRecording(false);r.start();b.classList.add('rec');b.textContent='⏹ A gravar… toca para parar';
+  r.onerror=()=>stopRecording(chunks.some(c=>c.size));r.start(1000);b.classList.add('rec');b.textContent='⏹ A gravar… toca para parar';
  }catch(err){stream?.getTracks().forEach(track=>track.stop());alert('Não consegui aceder ao microfone. Verifica a permissão do navegador.')}
 };
 
