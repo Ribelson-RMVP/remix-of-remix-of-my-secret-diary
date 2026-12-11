@@ -1,0 +1,1 @@
+- Voice recording stops the microphone only in MediaRecorder onstop, records in 1 s slices and picks a supported mimeType; why: Android WebView and Electron drop the file if tracks stop first.
