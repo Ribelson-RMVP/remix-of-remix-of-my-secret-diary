@@ -81,13 +81,16 @@ describe("Legacy privacy regressions", () => {
     expect(filter(rows, null)).toEqual([]);
   });
 
-  it("stops every microphone track when stopping a recording", () => {
+  it("closes the recording before releasing the microphone, then stops every track", () => {
     const stopRecorder = vi.fn();
     const stopFirst = vi.fn();
     const stopSecond = vi.fn();
-    const stop = legacyFn(["recorder", "recordingStream"], `let recordingRequest=0,recordingSave=true;${section("function stopRecording", "act.rec=")};return stopRecording;`, [{ state: "recording", stop: stopRecorder }, { getTracks: () => [{ stop: stopFirst }, { stop: stopSecond }] }]);
-    stop();
+    const tracks = { getTracks: () => [{ stop: stopFirst }, { stop: stopSecond }] };
+    const body = `let recordingRequest=0,recordingSave=true;${section("function stopRecording", "act.rec=")};return stopRecording;`;
+    legacyFn(["recorder", "recordingStream"], body, [{ state: "recording", stop: stopRecorder, requestData: vi.fn() }, tracks])();
     expect(stopRecorder).toHaveBeenCalledTimes(1);
+    expect(stopFirst).not.toHaveBeenCalled();
+    legacyFn(["recorder", "recordingStream"], body, [{ state: "inactive", stop: stopRecorder }, tracks])();
     expect(stopFirst).toHaveBeenCalledTimes(1);
     expect(stopSecond).toHaveBeenCalledTimes(1);
   });

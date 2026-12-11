@@ -49,7 +49,7 @@ act.settingsStorage=async()=>{modal(`<h2>☁️ Espaço na nuvem</h2><p class="s
 
 act.settingsPromo=()=>{modal(`<h2>🎟️ Código promocional</h2><form class="adm-form" id="promoForm"><input id="promoCode" placeholder="EX: LANCAMENTO2026" autocapitalize="characters" autocomplete="off" maxlength="40" required><button class="btn" type="submit">Resgatar</button></form><div class="adm-msg" id="promoMsg" role="status"></div>${back}`);
  document.getElementById('promoForm').onsubmit=async e=>{e.preventDefault();const code=document.getElementById('promoCode').value.trim();if(!code)return;note('promoMsg','A validar…');
-  try{const{benefit}=await post('/api/public/promo',{code},{Authorization:'Bearer '+await token()});
+  try{const{benefit}=await post((window.MSD_API_BASE||'')+'/api/public/promo',{code},{Authorization:'Bearer '+await token()});
    note('promoMsg',benefit.type==='pro_days'?`Feito! Ganhaste ${benefit.value} dias de Pro.`:`Feito! Ganhaste ${benefit.value} GB de espaço extra.`);window.__plansRefresh?.()?.catch?.(()=>{})}
   catch(err){note('promoMsg',err.message)}}};
 

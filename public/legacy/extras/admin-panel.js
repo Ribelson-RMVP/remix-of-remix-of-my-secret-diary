@@ -44,7 +44,7 @@ const syncTheme=()=>{document.getElementById('admTheme').textContent=document.ge
 let ticket='',expiresAt=0,tab='overview',filter='all',search='',page=1,seq=0,timer=null;
 async function post(body,signal){const{data}=await sb.auth.getSession();const t=data?.session?.access_token;if(!t)throw Object.assign(new Error('A sessão expirou. Inicia sessão novamente.'),{status:401});
  const headers={'Content-Type':'application/json',Authorization:'Bearer '+t};if(ticket)headers['X-Admin-Session']=ticket;
- const r=await fetch('/api/public/admin',{method:'POST',cache:'no-store',headers,body:JSON.stringify(body),signal});const j=await r.json().catch(()=>({}));
+ const r=await fetch((window.MSD_API_BASE||'')+'/api/public/admin',{method:'POST',cache:'no-store',headers,body:JSON.stringify(body),signal});const j=await r.json().catch(()=>({}));
  if(!r.ok)throw Object.assign(new Error(j.error||'O serviço recusou o pedido.'),{status:r.status});return j}
 async function admin(body){try{return await post(body)}catch(e){if(e.status===401&&isOpen()){revoke();gate(e.message)}throw e}}
 

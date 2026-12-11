@@ -1,14 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { preflight, withNativeCors } from '@/lib/native-cors';
 
 export const Route = createFileRoute('/api/public/paypal/$action')({
   server: { handlers: {
-    GET: async ({ request, params }) => {
+    OPTIONS: ({ request }) => preflight(request),
+    GET: ({ request, params }) => withNativeCors(request, async () => {
       const { paymentRequest } = await import('@/lib/paypal.server');
       return paymentRequest(request, params.action);
-    },
-    POST: async ({ request, params }) => {
+    }),
+    POST: ({ request, params }) => withNativeCors(request, async () => {
       const { paymentRequest } = await import('@/lib/paypal.server');
       return paymentRequest(request, params.action);
-    },
+    }),
   } },
 });

@@ -7,13 +7,13 @@ function state(){const uid=current();if(snapshot?.userId!==uid)return {plan:'fre
 async function request(action,body){
  if(action!=='state'&&!paymentsEnabled())throw new Error(paymentPausedMessage);
  if(!navigator.onLine)throw new Error('Liga-te à internet para verificar o plano ou pagar.');
- if(!['http:','https:'].includes(location.protocol)||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+ if(!window.MSD_API_BASE&&(!['http:','https:'].includes(location.protocol)||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   // Local development has a server; packaged desktop/Android builds do not.
   if(window.Capacitor?.isNativePlatform?.()||!window.parent?.document.querySelector('iframe'))throw new Error('Os pagamentos estão disponíveis na versão web da app.');
  }
  const uid=current(),{data,error}=await sb.auth.getSession();
  if(error||!uid||data.session?.user.id!==uid||!data.session?.access_token)throw new Error('Inicia sessão para continuar.');
- const response=await fetch('/api/public/paypal/'+action,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+data.session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ const response=await fetch((window.MSD_API_BASE||'')+'/api/public/paypal/'+action,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+data.session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
  const result=await response.json();
  if(current()!==uid)throw new Error('A conta mudou. Volta a abrir os planos.');
  if(!response.ok)throw new Error(result.error||'Não foi possível verificar o pagamento.');
