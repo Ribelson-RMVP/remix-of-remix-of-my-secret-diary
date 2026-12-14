@@ -8,3 +8,4 @@
 
 - Diary deletion cleanup runs on the server (purge removes B2 and older Supabase attachments with the service key after the diary row is gone); the admin 'recalcStorage' rebuilds user_storage_ledger from the bucket and removes files of deleted diaries; why: the browser loses storage access once the diary is deleted.
 - Native apps reach /api/public through window.MSD_API_BASE (from native-api.json, injected by prepare-native.mjs, build fails if empty) and native-cors.ts allows only local app origins; why: APK/EXE have no server of their own, and bearer tokens make CORS safe.
+- Legal page texts (contact email, merchant) live in legal.ts; legacy links prefix window.MSD_API_BASE; why: one place to edit, native apps open the web pages.

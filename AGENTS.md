@@ -76,4 +76,3 @@ Common findings:
 - Keep visual polish and local reading fonts in extras/appearance.*; why: preserve legacy behavior and theme colors.
 - Entitlements extend plan_entitlements; promo_codes, ledger writes and feedback triage are service-role only; why: one plan source, no browser-trusted admin power.
 - App updates: admin tab writes the single app_release row; extras/updates.js checks it only in installed apps and caches it so a lock holds offline; why: web is always current.
-- Legal page texts (contact email, merchant) live in src/lib/legal.ts; legacy links prefix window.MSD_API_BASE; why: one place to edit, native apps open the web pages.
