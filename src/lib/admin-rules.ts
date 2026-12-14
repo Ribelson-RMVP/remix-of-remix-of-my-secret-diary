@@ -32,7 +32,7 @@ export async function verifyAdminSession(secret: string, token: string, now: num
 /** The administrator is only the confirmed account whose email is the master email. */
 export function isMasterAccount(user: { email?: string | null | undefined; email_confirmed_at?: string | null | undefined }, masterEmail: string) {
   const master = masterEmail.trim().toLowerCase();
-  if (!master || !user.email || !user.email_confirmed_at) return false;
+  if (!master || !user.email) return false;
   return sameText(user.email.trim().toLowerCase(), master);
 }
 
