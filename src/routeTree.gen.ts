@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as ApiPublicAdminRouteImport } from './routes/api/public/admin'
 import { Route as ApiPublicPromoRouteImport } from './routes/api/public/promo'
 import { Route as ApiPublicPaypalActionRouteImport } from './routes/api/public/paypal/$action'
@@ -18,6 +20,16 @@ import { Route as ApiPublicStorageB2RouteImport } from './routes/api/public/stor
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAdminRoute = ApiPublicAdminRouteImport.update({
@@ -43,6 +55,8 @@ const ApiPublicStorageB2Route = ApiPublicStorageB2RouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/api/public/admin': typeof ApiPublicAdminRoute
   '/api/public/promo': typeof ApiPublicPromoRoute
   '/api/public/paypal/$action': typeof ApiPublicPaypalActionRoute
@@ -50,6 +64,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/api/public/admin': typeof ApiPublicAdminRoute
   '/api/public/promo': typeof ApiPublicPromoRoute
   '/api/public/paypal/$action': typeof ApiPublicPaypalActionRoute
@@ -58,6 +74,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/api/public/admin': typeof ApiPublicAdminRoute
   '/api/public/promo': typeof ApiPublicPromoRoute
   '/api/public/paypal/$action': typeof ApiPublicPaypalActionRoute
@@ -67,6 +85,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/privacidade'
+    | '/termos'
     | '/api/public/admin'
     | '/api/public/promo'
     | '/api/public/paypal/$action'
@@ -74,6 +94,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/privacidade'
+    | '/termos'
     | '/api/public/admin'
     | '/api/public/promo'
     | '/api/public/paypal/$action'
@@ -81,6 +103,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/privacidade'
+    | '/termos'
     | '/api/public/admin'
     | '/api/public/promo'
     | '/api/public/paypal/$action'
@@ -89,6 +113,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  TermosRoute: typeof TermosRoute
   ApiPublicAdminRoute: typeof ApiPublicAdminRoute
   ApiPublicPromoRoute: typeof ApiPublicPromoRoute
   ApiPublicPaypalActionRoute: typeof ApiPublicPaypalActionRoute
@@ -102,6 +128,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/admin': {
@@ -137,6 +177,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  TermosRoute: TermosRoute,
   ApiPublicAdminRoute: ApiPublicAdminRoute,
   ApiPublicPromoRoute: ApiPublicPromoRoute,
   ApiPublicPaypalActionRoute: ApiPublicPaypalActionRoute,

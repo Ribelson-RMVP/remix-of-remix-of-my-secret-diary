@@ -87,7 +87,8 @@ act.plans=focus=>{if($('#modal')&&!$('#modal').classList.contains('hidden'))act.
 <button type="button" class="pl-alt" id="pl-buyStorage" data-a="plansBuy" data-i="storage"></button></div>
  <p style="text-align:center">${paymentsEnabled()?'PayPal · Pagamento real pelo período selecionado, sem renovação automática.':paymentPausedMessage}</p>
  <div id="pl-paypal"></div><p class="pl-status" id="pl-status" role="status"></p><div id="pl-orders"></div>
-<p style="text-align:center">🔒 Pagamentos seguros via PayPal · Sem anúncios, nunca.<br>O teu diário continua a funcionar normalmente sem internet.</p>`,'Planos Pro e Diários');
+<p style="text-align:center">🔒 Pagamentos seguros via PayPal · Sem anúncios, nunca.<br>O teu diário continua a funcionar normalmente sem internet.</p>
+<p style="text-align:center;font-size:12px"><a href="${(window.MSD_API_BASE||'')+'/privacidade'}" target="_blank" rel="noopener">Privacidade</a> · <a href="${(window.MSD_API_BASE||'')+'/termos'}" target="_blank" rel="noopener">Termos de Serviço</a></p>`,'Planos Pro e Diários');
  paintSub();paintExtra();paintPack();window.__payments.refresh().then(()=>{if($('#plansLayer')&&!$('#plansLayer').classList.contains('hidden')){const state=planState();$('#plansLayer .pl-now').textContent='O teu plano: '+(state.plan==='pro'?'Pro':'Gratuito')+(state.plan==='pro'&&state.until?' — até '+new Date(state.until).toLocaleDateString('pt-PT'):'');paintPack();paintOrders()}}).catch(e=>{if($('#pl-status'))$('#pl-status').textContent=e.message});if(focus==='extra')$('#pl-extraTitle').scrollIntoView({block:'start'});if(focus==='storage')$('#pl-storageTitle').scrollIntoView({block:'start'})};
 act.plansClose=close;
 act.plansPick=id=>{if(P.SUBSCRIPTIONS.some(s=>s.id===id)){chosen=id;paintSub()}};

@@ -211,6 +211,7 @@
     <button class="link" id="forgot" type="button">Esqueci a senha</button>
    </form>
    <div class="msg" id="msg" role="status"></div>
+   <p class="legalLinks" style="text-align:center;font-size:12px;margin-top:14px"><a data-legal="/privacidade" href="/privacidade" target="_blank" rel="noopener">Privacidade</a> · <a data-legal="/termos" href="/termos" target="_blank" rel="noopener">Termos</a></p>
   </div>
 
   <div id="v-recover" class="hidden">
@@ -1118,5 +1119,6 @@ function connectDiaryChannel(){
 <script src="extras/device-media.js"></script>
 <script src="extras/updates.js"></script>
 <script src="extras/cover.js"></script>
+<script>document.querySelectorAll("a[data-legal]").forEach(a=>{a.href=(window.MSD_API_BASE||"")+a.dataset.legal})</script>
 </body>
 </html>
